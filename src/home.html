@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoQueue</title>
+    <link rel="stylesheet" href="output.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Asul:wght@400;700&display=swap');
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="toast" class="hidden fixed top-5 right-5 bg-red-500 text-white py-2 px-4 rounded-lg shadow-lg text-sm">
+    </div>
+
+    <!-- nav-bar -->
+    <div class=" p-4 flex justify-between ">
+        <a href="home.html" class="cursor-pointer no-underline">
+            <h1 class="text-black font-normal text-[25px] font-asul text-center">DoQueue</h1>
+        </a>
+        <div class="flex justify-center ">
+            <input type="search" name="search" id="search" placeholder="search Task..."
+                class="border-[1.5px] border-solid border-[#000] bg-gray-50 placeholder:text-left placeholder:pl-4 sm:placeholder:pl-2  sm:placeholder:text-center rounded-[20px] md:w-[400px] lg:w-[400px] xl:w-[400px] 2xl:w-[400px] text-center p-2">
+        </div>
+        <div class="text-[30px] cursor-pointer relative" id="profileIcon">
+
+            <div id="dropdownMenu" class=" absolute right-0  bg-red-800 shadow-md rounded-md w-max grid p-4 sm:p-[8px]">
+
+                <span class="material-symbols-outlined cursor-pointer text-white rounded-md " onclick="logout()">
+                    logout
+                </span>
+            </div>
+        </div>
+
+
+    </div>
+    <!-- main -->
+    <div class="sm:bg-gray-50 rounded-[5px] ">
+
+        <!-- for mobile -->
+        <div class="md:hidden lg:hidden xl:hidden 2xl:hidden">
+            <div class="p-4 cursor-pointer md:hidden" onclick="toggleSidebar(event)">
+                <span class="material-symbols-outlined">menu</span>
+            </div>
+
+
+            <div id="sidebar"
+                class="fixed  left-[-250px] w-40 h-full bg-gray-50 text-black transition-all duration-300 ease-in-out z-50 md:hidden  top-[76px]">
+                <div class="p-4">
+                    <span class="material-symbols-outlined text-[30px] cursor-pointer text-black "
+                        onclick="closeSidebar()">×</span>
+                </div>
+                <div class="space-y-4 p-4">
+                    <a href="home.html" class="block text-lg "><i class=" mr-2 fa-solid fa-house"></i>Home</a>
+                    <a href="today.html" class="block text-lg "><i class=" mr-2 fa-regular fa-sun"></i>Today</a>
+                    <a href="tomorrow.html" class="block text-lg "><i
+                            class=" mr-2 fa-solid fa-calendar-days"></i>Tomorrow</a>
+                    <a href="next7days.html" class="block text-lg "><i class=" mr-2 fa-solid fa-calendar-week"></i> Next
+                        7 days</a>
+                    <!-- <a href="#" class="block text-lg "><i class=" mr-2 fa-regular fa-star"></i>Important</a> -->
+                    <a href="comp.html" class="block text-lg "><i
+                            class=" mr-2 fa-regular fa-circle-check"></i>Completed</a>
+                </div>
+            </div>
+        </div>
+        <!-- side bar -->
+        <div class="flex h-screen">
+
+            <div class="space-y-4 p-4 bg-gray-50 rounded-[15px] w-[20%] sm:hidden">
+                <a href="home.html" class="block text-lg "><i class=" mr-2 fa-solid fa-house"></i>Home</a>
+                <a href="today.html" class="block text-lg "><i class=" mr-2 fa-solid fa-sun"></i>Today</a>
+                <a href="tomorrow.html" class="block text-lg "><i
+                        class=" mr-2 fa-solid fa-calendar-days"></i>Tomorrow</a>
+                <a href="next7days.html" class="block text-lg "><i class=" mr-2 fa-solid fa-calendar-week"></i> Next 7
+                    days</a>
+                <!-- <a href="#" class="block text-lg "><i class=" mr-2 fa-solid fa-star"></i>Important</a> -->
+                <a href="comp.html" class="block text-lg "><i class=" mr-2 fa-solid fa-circle-check"></i>Completed</a>
+            </div>
+            <div class="w-[1%]"></div>
+
+            <div class="bg-gray-50 w-[70%] rounded-[15px] sm:w-full  flex justify-center ">
+                <!--  -->
+                <div class="bg-white p-6 sm:p-2 rounded-lg shadow-xl sm:w-[90%] w-[80%] h-[300px] mt-[20px]">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Add a Task</h2>
+
+                    <!-- Task Input -->
+                    <input type="text" placeholder="Task Description" id="taskDescription"
+                        class="w-full p-3 mb-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400 focus:outline-none">
+
+                    <!-- Inputs (Date, Time, Repeat) on One Line -->
+                    <div class="flex items-center space-x-4 mb-4">
+                        <!-- Date Picker -->
+                        <input type="date" id="taskDate"
+                            class="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400 focus:outline-none w-1/3">
+
+                        <!-- Reminder Time Picker -->
+                        <input type="time" id="taskTime"
+                            class="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400 focus:outline-none w-1/3">
+
+                        <!-- Repeat Options (Popup) -->
+                        <!-- <div class="relative p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400 focus:outline-none w-1/3">
+                            <label for="repeatSelect" class="block text-gray-700">Repeat:</label>
+                            <select id="repeatSelect" class=" w-full">
+                                <option value="Today" selected>Today</option>
+                                <option value="Tomorrow">Tomorrow</option>
+                                <option value="Next 7 Days">Next 7 Days</option>
+                                <option value="Custom Date">Custom Date</option>
+                            </select>
+                        </div> -->
+
+                        <select id="repeatSelect">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+
+
+
+                    </div>
+
+                    <!-- add task button -->
+                    <button id="addTaskButton"
+                        class="w-full bg-blue-500 text-white p-3 rounded-lg hover:bg-blue-600 transition duration-300">Add
+                        Task</button>
+                </div>
+            </div>
+        </div>
+        <footer class="bg-gray-900 text-white py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-6 md:space-y-0">
+                    <!-- Logo + Description -->
+                    <div>
+                        <h2 class="text-2xl font-bold">Do-Queue</h2>
+                        <p class="text-sm text-gray-400 mt-2">
+                            Organize your tasks. Collaborate with your team. Conquer your queue.
+                        </p>
+                    </div>
+
+
+
+
+                    <!-- Social Media -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom -->
+                <div class="border-t border-gray-700 mt-8 pt-4 text-center text-sm text-gray-500">
+                    &copy; 2025 Do-Queue. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+
+</body>
+
+<script src="https://www.gstatic.com/firebasejs/11.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.1.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore-compat.js"></script>
+<script src="firebase.js"></script>
+<script src="fun.js"></script>
+
+<script src="https://kit.fontawesome.com/fd42e4e9fb.js" crossorigin="anonymous"></script>
+<!-- <script>
+    // Toggle sidebar visibility
+    function toggleSidebar(event) {
+        // Prevent the click event from closing the sidebar when clicking the menu icon
+        event.stopPropagation();
+        document.getElementById('sidebar').classList.toggle('left-0');
+        document.getElementById('sidebar').classList.toggle('left-[-250px]');
+    }
+
+    // Close the sidebar
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('left-0');
+        document.getElementById('sidebar').classList.add('left-[-250px]');
+    }
+
+    // Close the sidebar if clicked outside
+    function closeSidebarOnClickOutside(event) {
+        // Close the sidebar if the click is not on the sidebar itself or the menu icon
+        const sidebar = document.getElementById('sidebar');
+        const menuIcon = document.querySelector('.material-symbols-outlined');
+
+        if (!sidebar.contains(event.target) && !menuIcon.contains(event.target)) {
+            closeSidebar();
+        }
+    }
+
+    // Adding event listener for clicks outside the sidebar to close it
+    document.body.addEventListener('click', closeSidebarOnClickOutside);
+
+
+
+
+    const repeatButton = document.getElementById('repeatButton');
+        const repeatOptions = document.getElementById('repeatOptions');
+        const todayOption = document.getElementById('todayOption');
+
+        repeatButton.addEventListener('click', () => {
+            repeatOptions.classList.toggle('hidden');
+        });
+
+        // Set the default option to 'Today' and highlight it
+        todayOption.classList.add('bg-gray-100');
+
+        // Add functionality to highlight the selected repeat option
+        const options = repeatOptions.querySelectorAll('button');
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                options.forEach(btn => btn.classList.remove('bg-gray-100'));
+                option.classList.add('bg-gray-100');
+                repeatOptions.classList.add('hidden'); // Hide options after selection
+            });
+        });
+</script> -->
+
+<!-- <script>
+        // Firebase configuration
+        const firebaseConfig = {
+  apiKey: "AIzaSyCQj6gUOSXt6idIzybyqqUJRw9jE4CklN8",
+  authDomain: "to-do-list-6e94e.firebaseapp.com",
+  projectId: "to-do-list-6e94e",
+  storageBucket: "to-do-list-6e94e.firebasestorage.app",
+  messagingSenderId: "346598245710",
+  appId: "1:346598245710:web:c35d89ece501cd5e7e4a1f",
+  measurementId: "G-ELS47MREFJ",
+};
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Initialize Firestore
+        const db = firebase.firestore();
+
+        // Toggle sidebar visibility
+        function toggleSidebar(event) {
+            event.stopPropagation();
+            document.getElementById('sidebar').classList.toggle('left-0');
+            document.getElementById('sidebar').classList.toggle('left-[-250px]');
+        }
+
+        // Close the sidebar
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('left-0');
+            document.getElementById('sidebar').classList.add('left-[-250px]');
+        }
+
+        // Close the sidebar if clicked outside
+        function closeSidebarOnClickOutside(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuIcon = document.querySelector('.material-symbols-outlined');
+
+            if (!sidebar.contains(event.target) && !menuIcon.contains(event.target)) {
+                closeSidebar();
+            }
+        }
+
+        // Adding event listener for clicks outside the sidebar to close it
+        document.body.addEventListener('click', closeSidebarOnClickOutside);
+
+        // Repeat Options Handling
+        const repeatButton = document.getElementById('repeatButton');
+        const repeatOptions = document.getElementById('repeatOptions');
+        const todayOption = document.getElementById('todayOption');
+
+        repeatButton.addEventListener('click', () => {
+            repeatOptions.classList.toggle('hidden');
+        });
+
+        todayOption.addEventListener('click', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('taskDate').value = today;
+            repeatOptions.classList.add('hidden');
+        });
+
+        // Task Addition Handling
+        const addTaskButton = document.getElementById('addTaskButton');
+        addTaskButton.addEventListener('click', () => {
+            const taskDescription = document.getElementById('taskDescription').value.trim();
+            const taskDate = document.getElementById('taskDate').value;
+            const taskTime = document.getElementById('taskTime').value;
+
+            if (taskDescription && taskDate && taskTime) {
+                db.collection('tasks').add({
+                    description: taskDescription,
+                    date: taskDate,
+                    time: taskTime,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                })
+                .then(() => {
+                    showToast('Task added successfully!');
+                    // Clear form fields after successful addition
+                    document.getElementById('taskDescription').value = '';
+                    document.getElementById('taskDate').value = '';
+                    document.getElementById('taskTime').value = '';
+                })
+                .catch(error => {
+                    console.error("Error adding task: ", error);
+                    showToast('Error adding task', 'error');
+                });
+            } else {
+                showToast('Please fill in all fields.');
+            }
+        });
+
+        // Toast Message Function
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+
+            if (type === 'success') {
+                toast.classList.add('bg-green-500');
+                toast.classList.remove('bg-red-500');
+            } else if (type === 'error') {
+                toast.classList.add('bg-red-500');
+                toast.classList.remove('bg-green-500');
+            }
+
+            toast.textContent = message;
+
+            // Remove the toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script> -->
+
+
+
+
+</html>
